@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab6-web
+  namespace: default
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector:
+    app: lab6-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30080
